@@ -9,8 +9,8 @@ export default function RootLayout() {
 
   return (
     <Stack screenOptions={{ headerTitleAlign: "center" }}>
-      <Stack.Protected guard={guards.allowSignInScreen}>
-        <Stack.Screen name="sign-in" options={{ title: "Sign in" }} />
+      <Stack.Protected guard={guards.allowPublicHome}>
+        <Stack.Screen name="index" options={{ title: "Sign in" }} />
       </Stack.Protected>
 
       <Stack.Protected guard={guards.allowProtectedGroup}>

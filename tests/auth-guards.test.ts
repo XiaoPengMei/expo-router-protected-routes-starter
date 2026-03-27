@@ -1,11 +1,11 @@
 import { createAuthGuards } from "../src/auth-guards";
 
 describe("createAuthGuards", () => {
-  it("allows only sign-in route when signed out", () => {
+  it("allows only the public home route when signed out", () => {
     const guards = createAuthGuards(false);
 
     expect(guards).toEqual({
-      allowSignInScreen: true,
+      allowPublicHome: true,
       allowProtectedGroup: false
     });
   });
@@ -14,7 +14,7 @@ describe("createAuthGuards", () => {
     const guards = createAuthGuards(true);
 
     expect(guards).toEqual({
-      allowSignInScreen: false,
+      allowPublicHome: false,
       allowProtectedGroup: true
     });
   });

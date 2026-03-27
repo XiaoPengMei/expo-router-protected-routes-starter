@@ -1,11 +1,11 @@
 export type AuthGuards = {
-  allowSignInScreen: boolean;
+  allowPublicHome: boolean;
   allowProtectedGroup: boolean;
 };
 
 export function createAuthGuards(isAuthenticated: boolean): AuthGuards {
   return {
-    allowSignInScreen: !isAuthenticated,
+    allowPublicHome: !isAuthenticated,
     allowProtectedGroup: isAuthenticated
   };
 }

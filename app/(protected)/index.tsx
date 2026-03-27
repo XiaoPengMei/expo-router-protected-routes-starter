@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useAuth } from "../../src/use-auth";
@@ -5,11 +6,16 @@ import { useAuth } from "../../src/use-auth";
 export default function ProtectedScreen() {
   const { signOut } = useAuth();
 
+  const handleSignOut = () => {
+    signOut();
+    router.replace("/");
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Protected screen</Text>
       <Text style={styles.description}>You can only see this while authenticated.</Text>
-      <Pressable onPress={signOut} style={styles.button}>
+      <Pressable onPress={handleSignOut} style={styles.button}>
         <Text style={styles.buttonText}>Sign out</Text>
       </Pressable>
     </View>
