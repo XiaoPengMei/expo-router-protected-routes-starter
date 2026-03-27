@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "expo-router-protected-routes-starter",
+    "slug": "expo-router-protected-routes-starter",
+    "scheme": "exporouterprotectedroutesstarter",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
