@@ -21,11 +21,19 @@ Expected result:
 - Jest reports 2 suites passed
 - build exports bundle to `dist/`
 
-## Manual route check
+## Executed web QA
 
-1. Launch app with `npm run start`
-2. Signed-out default shows `sign-in`
-3. Tap **Sign in**, app enters protected screen
-4. Tap **Sign out**, app leaves protected screen and returns to `sign-in`
+Executed on 2026-03-27 with a local Expo web session:
 
-Pass condition: signed-out state cannot remain on protected screen.
+```bash
+npm run web
+```
+
+Observed sequence:
+
+1. Loaded `http://localhost:8081/`
+2. Signed-out default rendered the **Sign in** view
+3. Clicked **Sign in** and the root view switched to the protected screen
+4. Clicked **Sign out** and the root view returned to **Sign in**
+
+Pass condition: the signed-out state cannot stay on protected content after sign-out.
