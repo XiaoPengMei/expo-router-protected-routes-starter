@@ -1,9 +1,68 @@
-# Expo Router protected-routes starter
+# Expo Router 受保护路由最小 Starter
 
-这是 `expo-router-protected-routes-starter` 的本地脚手架版本。当前仓库只用于把问题边界、目录结构和发布证据占位先固定下来。
+这是一个可本地运行的最小 Expo Router protected-routes 示例，专门证明一个流：
 
-## 问题说明
-Expo Router protected-route examples still let signed-out users see the wrong screen or fail to refresh after auth state changes.
+`Sign in -> 进入受保护页 -> Sign out -> 立刻被重定向离开受保护页`
 
-## 当前状态
-此脚手架还不能当作可发布版本使用。只有在移除 `.github-demand-loop-scaffold.json`、补齐真实实现并通过验证后，才算进入可发布状态。
+对应需求来源：Expo Router 相关实践中，登录态变化后路由守卫更新不稳定的问题（见 `evidence/demand.md`）。
+
+## 目标与范围
+
+本仓库只做一件事：提供最小、可验证、可复用的受保护路由起步模板。
+
+- 仅 1 个公开页面：`/sign-in`
+- 仅 1 个受保护页面：`/(protected)/index`
+- 仅本地内存鉴权（进程内状态）
+- 使用 `Stack.Protected` 作为官方推荐守卫模式
+
+明确不包含：注册、找回密码、社交登录、后端 API、AsyncStorage、SecureStore。
+
+## 技术实现（最小必要）
+
+- Expo + Expo Router + TypeScript
+- 根布局 `app/_layout.tsx` 使用两段 `Stack.Protected`
+  - `guard={!isAuthenticated}` 放行 `sign-in`
+  - `guard={isAuthenticated}` 放行 `(protected)`
+- 鉴权状态由 `src/auth-store.ts` 提供，纯内存、无持久化
+
+## 路由结构
+
+```text
+app/
+  _layout.tsx
+  sign-in.tsx
+  (protected)/
+    index.tsx
+```
+
+## 本地运行
+
+```bash
+npm install
+npm run start
+```
+
+## 本地验证命令
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm run build` 使用 `expo export` 产出本地静态包到 `dist/`，作为可发布前的最小构建验证。
+
+## 手动验证流程（iOS/Android 同逻辑）
+
+1. 启动应用，默认应落在 `sign-in`
+2. 点击 **Sign in**，进入受保护页
+3. 点击 **Sign out**，应立即离开受保护页并回到 `sign-in`
+4. 再次尝试访问受保护路径时，签出状态下应被守卫拦截
+
+## 证据文档
+
+- 需求证据：`evidence/demand.md`
+- QA（正向）：`evidence/qa/happy-path.md`
+- QA（反向）：`evidence/qa/failure-path.md`
+- 发布证据：`evidence/release.md`
